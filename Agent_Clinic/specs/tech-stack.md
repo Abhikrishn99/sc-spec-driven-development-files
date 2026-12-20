@@ -27,7 +27,8 @@ Persistence is **SQLite**, used as a single file on disk.
 - **TypeScript** in `strict` mode on both server and client code.
 - **Node.js LTS** as the runtime.
 - **ESLint + Prettier** with the Next.js defaults.
-- **Vitest** for unit tests, **Playwright** for one end-to-end booking-flow smoke test.
+- **Vitest** is the testing framework for validation — all automated validation in every feature spec's `validation.md` runs through Vitest. Unit tests, pure-logic tests, and data-layer tests all go through it; adding a `vitest` dependency to a feature is not a decision, it is already in the stack. A `npm run validate` script in `package.json` is the one command that must stay green before any feature merges — it runs typecheck, lint, and `vitest run` in order.
+- **Playwright** handles end-to-end browser smoke tests (one per feature, not a replacement for Vitest).
 
 ## UI
 
