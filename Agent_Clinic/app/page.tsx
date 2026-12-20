@@ -17,7 +17,7 @@ export default function HomePage() {
     .all();
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-16">
+    <div className="mx-auto max-w-2xl px-6 py-16">
       <p className="text-sm uppercase tracking-widest text-neutral-500">
         You are at
       </p>
@@ -55,6 +55,6 @@ export default function HomePage() {
           </ul>
         )}
       </section>
-    </main>
+    </div>
   );
 }

@@ -46,3 +46,15 @@ Numbered task groups. Each group is independently implementable and leaves the r
 6.2. Add a short "What you should see" section to the README: clinic name, tagline, and the applied-migrations list — matching the home page from group 4.
 6.3. Verify offline-first: disconnect network, delete `data/agentclinic.db` and `node_modules/`, then run `npm install && npm run dev` from a warm npm cache. The clinic must come up with the seeded row visible.
 6.4. Commit the final state on the `phase-0-walking-skeleton` branch; do not merge yet — validation (see `validation.md`) gates the merge.
+
+## 7. Main layout component — Header / Main / Footer + CSS
+
+Pulled out of group 4 after the first `/` page shipped: the single-page `<main>` wrapper in `app/page.tsx` grew into a frame the next phase's routes will also need, so it moves up into the root layout as three small subcomponents sharing one stylesheet.
+
+7.1. Create `app/components/Header.tsx` — renders `<header>` with the clinic badge ("AgentClinic") and a muted "Reception desk" label on the right.
+7.2. Create `app/components/Main.tsx` — renders `<main>` and accepts `children`, so later pages render into the same slot without each one owning a `<main>`.
+7.3. Create `app/components/Footer.tsx` — renders `<footer>` with a short note pointing to `specs/` for what comes next.
+7.4. Create `app/components/layout.css` — structural glue for the frame (thin top/bottom borders, 48rem centered column, min-height on main). Tailwind utilities keep handling in-page typography and spacing; this stylesheet owns the chrome.
+7.5. Update `app/layout.tsx` to import `layout.css` alongside `globals.css` and render `<Header />`, `<Main>{children}</Main>`, `<Footer />`.
+7.6. Drop the `<main>` wrapper from `app/page.tsx` (now a `<div>`) so there is exactly one `<main>` per document.
+7.7. Re-run the group 5 smoke tests — the Playwright assertions for the clinic name and migration list must still pass without changes.
