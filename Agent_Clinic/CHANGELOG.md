@@ -2,6 +2,12 @@
 
 ## 2026-12-20
 
+- Phase 3 — editing, soft-delete, appointment lifecycle
+- Feature-spec skill + Phase 3 (editing & deleting) spec
+- Refresh CHANGELOG with the MVP work
+- Tech-stack clarifications surfaced while building the MVP
+- MVP — agents, ailments, therapies, appointments, dashboard
+- MVP feature spec — agents, ailments, therapies, appointments, dashboard
 - Tech-stack picks up the no-JS form pattern, Zod, append-only writes, and a severity-badge color carve-out
 - MVP — agents, ailments, therapies, appointments, dashboard tiles, Playwright happy-path, demo script
 - Feature spec for the MVP: scope, decisions, 10 task groups, 8-step walkthrough
