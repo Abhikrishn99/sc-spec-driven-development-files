@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-That is the one command. On first boot `predev` runs `db:migrate` and `db:seed`, creating `./data/agentclinic.db` with the initial schema and one `clinic_info` row. The clinic then opens on <http://localhost:3000>.
+That is the one command. On first boot `predev` runs `db:migrate` and `db:seed`, creating `./data/agentclinic.db` with the schema and a small fixture (3 agents, 5 ailments, 4 therapies, 2 appointments). The clinic then opens on <http://localhost:3000>.
 
 No network calls are needed after `npm install` — the clinic is offline-first by design, so it works at a conference booth.
 
@@ -27,10 +27,21 @@ Open <http://localhost:3000>:
 
 - Heading: **AgentClinic**
 - Subheading: *Where agents go for relief from their humans.*
-- A line that reads *The clinic is open.*
-- An **Applied migrations** panel listing at least `0000_initial.sql` with the time it ran.
+- A dashboard grid: **Agents**, **Ailments**, **Therapies**, **Today**, **Next appointment** — each tile a link into its section.
+- A nav bar at the top with **Agents**, **Ailments**, **Therapies**, **Appointments**.
 
-Stop the server, delete `data/agentclinic.db`, and `npm run dev` again — the page looks the same. Migrations and seed are idempotent.
+Click around:
+
+- **Agents** → the waiting room (patients on file, newest first). Each name opens a patient record showing intake notes and reported ailments.
+- **Ailments** → the intake binder, alphabetized, with severity badges. Each entry shows which therapies the clinic recommends.
+- **Therapies** → the service catalog with duration and which ailments it addresses.
+- **Appointments** → the front desk with Today / Upcoming / Past tabs.
+
+Every list has a "File / Add / Schedule" button that opens a form. Forms work **without JavaScript** — submit normally, error messages echo back in the URL, previously entered values are rebuilt from those params.
+
+Stop the server, delete `data/agentclinic.db`, and `npm run dev` again — the fixture rebuilds the same way. Migrations, seed, and fixture are idempotent.
+
+For a guided walkthrough the clinic gives to visitors, see `docs/demo-script.md`.
 
 ## Scripts
 
@@ -42,10 +53,11 @@ Stop the server, delete `data/agentclinic.db`, and `npm run dev` again — the p
 | `npm run typecheck` | `tsc --noEmit` on the whole project in strict mode. |
 | `npm run db:generate` | Regenerate the SQL migration from `src/db/schema.ts` using `drizzle-kit`. |
 | `npm run db:migrate` | Apply any new SQL files in `migrations/` and record them in `__migrations`. |
-| `npm run db:seed` | Idempotent seed — inserts the one `clinic_info` row if missing. |
-| `npm test` | Vitest (unit smoke test over the schema). |
-| `npm run e2e` | Playwright (one smoke test loading `/`). |
+| `npm run db:seed` | Idempotent — inserts the clinic row and the fixture if either is missing. |
+| `npm test` | Vitest (schema, migrator, seeder, Zod validation). |
+| `npm run validate` | typecheck → lint → test, in one go. |
+| `npm run e2e` | Playwright happy-path (file an agent, book an appointment, see it on the calendar). |
 
 ## Current phase
 
-**Phase 0 — Walking skeleton.** The smallest slice that proves the stack works. Everything beyond `clinic_info` (agents, ailments, therapies, appointments) lands in later roadmap phases.
+**Phase 2 — MVP.** Agents, ailments, therapies, appointments, dashboard polish. Everything is append-only; editing and deleting are deliberately out of scope until a future phase (see `specs/roadmap.md`).

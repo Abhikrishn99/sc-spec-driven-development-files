@@ -1,9 +1,18 @@
+import Link from "next/link";
+
 export function Header() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <span className="site-header__badge">AgentClinic</span>
-        <span className="site-header__nav-label">Reception desk</span>
+        <Link href="/" className="site-header__badge">
+          AgentClinic
+        </Link>
+        <nav className="site-nav" aria-label="Clinic sections">
+          <Link href="/agents">Agents</Link>
+          <Link href="/ailments">Ailments</Link>
+          <Link href="/therapies">Therapies</Link>
+          <Link href="/appointments">Appointments</Link>
+        </nav>
       </div>
     </header>
   );
