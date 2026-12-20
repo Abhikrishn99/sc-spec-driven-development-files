@@ -39,6 +39,8 @@ Click around:
 
 Every list has a "File / Add / Schedule" button that opens a form. Forms work **without JavaScript** — submit normally, error messages echo back in the URL, previously entered values are rebuilt from those params.
 
+Every detail page (agents, ailments, therapies) also has an **Edit this record** link and a **Retire from the clinic** button. Retired records go to the **shelf** at `/<section>?deleted=1`; from there a single **Reinstate** puts them back. Appointment detail pages let you **Mark completed** or **Mark cancelled** — both terminal; the clinic doesn't un-complete or un-cancel, it books a new one.
+
 Stop the server, delete `data/agentclinic.db`, and `npm run dev` again — the fixture rebuilds the same way. Migrations, seed, and fixture are idempotent.
 
 For a guided walkthrough the clinic gives to visitors, see `docs/demo-script.md`.
@@ -60,4 +62,4 @@ For a guided walkthrough the clinic gives to visitors, see `docs/demo-script.md`
 
 ## Current phase
 
-**Phase 2 — MVP.** Agents, ailments, therapies, appointments, dashboard polish. Everything is append-only; editing and deleting are deliberately out of scope until a future phase (see `specs/roadmap.md`).
+**Phase 3 — Editing & deleting.** Edit any record. Retire anyone to the shelf. Reinstate from there. Appointments advance scheduled → completed or cancelled (terminal, not a loop). Soft-delete only — nothing ever leaves the database; `rm -rf data/` remains the one hard reset. See `specs/roadmap.md`.

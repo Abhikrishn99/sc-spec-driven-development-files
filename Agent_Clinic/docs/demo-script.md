@@ -89,7 +89,30 @@ Three short detours, each under 20 seconds:
 
 > "Every form error is in the clinic's voice. No raw Zod messages reach the user."
 
-## 8 — Stack tour
+## 8b — Fix a typo, retire, reinstate
+
+Back to **Agents** → `LoopyBot`. Click **Edit this record**.
+
+- Change their model from `claude-ish` to `claude-ish-v2`.
+- Save.
+
+> "The clinic kept the version on file. The record now reads v2."
+
+Still on the detail page — scroll to the bottom. Click **Retire from the clinic**.
+
+> "The clinic doesn't throw anything away. LoopyBot goes to the shelf."
+
+Lands on `/agents`. LoopyBot is gone. Click **On the shelf**. LoopyBot is there. Open their detail — the banner reads *"On the shelf."* Click **Reinstate**.
+
+> "Welcome back."
+
+Back in the live list.
+
+Open the **Appointments** list, click one for LoopyBot. On the detail page click **Mark completed**.
+
+> "Noted. The clinic saw them. Terminal state — the buttons disappear, the record stays."
+
+## 9 — Stack tour
 
 Open DevTools → Network → Disable JavaScript. Reload. Every page still renders; forms still submit. Error messages still come back on the URL.
 

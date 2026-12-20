@@ -2,6 +2,7 @@ import { desc, eq } from "drizzle-orm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "../../../src/db/client";
+import { activeOnly } from "../../../src/db/filters";
 import {
   agentAilments,
   agents,
@@ -9,6 +10,7 @@ import {
 } from "../../../src/db/schema";
 import { readFormState } from "../../../src/lib/form-state";
 import { reportAilment } from "./actions";
+import { reinstateAgent, retireAgent } from "./retire-actions";
 
 export const dynamic = "force-dynamic";
 
@@ -45,12 +47,16 @@ export default async function AgentDetailPage({
   const unreported = db
     .select({ id: ailments.id, name: ailments.name })
     .from(ailments)
+    .where(activeOnly(ailments.deletedAt))
     .orderBy(ailments.name)
     .all()
     .filter((a) => !reportedIds.has(a.id));
 
   const { errors } = readFormState(await searchParams);
   const reportAction = reportAilment.bind(null, id);
+  const retireAction = retireAgent.bind(null, id);
+  const reinstateAction = reinstateAgent.bind(null, id);
+  const retired = agent.deletedAt !== null;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
@@ -65,6 +71,21 @@ export default async function AgentDetailPage({
         {" · admitted "}
         {agent.createdAt.toISOString().slice(0, 10)}
       </p>
+
+      {retired ? (
+        <p className="mt-4 inline-block rounded-sm border border-neutral-300 bg-neutral-50 px-3 py-1 text-xs uppercase tracking-widest text-neutral-600">
+          On the shelf.
+        </p>
+      ) : (
+        <p className="mt-4 text-sm">
+          <Link
+            href={`/agents/${id}/edit`}
+            className="underline decoration-brand-orange underline-offset-4"
+          >
+            Edit this record
+          </Link>
+        </p>
+      )}
 
       {agent.intakeNotes ? (
         <section className="mt-8 border-t border-neutral-200 pt-6">
@@ -107,7 +128,7 @@ export default async function AgentDetailPage({
         )}
       </section>
 
-      {unreported.length > 0 ? (
+      {!retired && unreported.length > 0 ? (
         <section className="mt-8">
           <h2 className="text-sm font-semibold uppercase tracking-widest text-neutral-500">
             Report an ailment
@@ -147,6 +168,35 @@ export default async function AgentDetailPage({
           </form>
         </section>
       ) : null}
+
+      <section className="mt-12 border-t border-neutral-200 pt-6">
+        {retired ? (
+          <form action={reinstateAction}>
+            <button
+              type="submit"
+              className="rounded-sm border border-brand-orange px-4 py-2 text-sm font-medium text-brand-black hover:bg-brand-orange hover:text-white"
+            >
+              Reinstate
+            </button>
+            <p className="mt-2 text-xs text-neutral-500">
+              Brings the record back onto the caseload.
+            </p>
+          </form>
+        ) : (
+          <form action={retireAction}>
+            <button
+              type="submit"
+              className="rounded-sm border border-brand-orange px-4 py-2 text-sm font-medium text-brand-black hover:bg-brand-orange hover:text-white"
+            >
+              Retire from the clinic
+            </button>
+            <p className="mt-2 text-xs text-neutral-500">
+              Moves the record to the shelf. The clinic keeps it; it just stops
+              appearing in day-to-day lists.
+            </p>
+          </form>
+        )}
+      </section>
 
       <div className="mt-10">
         <Link

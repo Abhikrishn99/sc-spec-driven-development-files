@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { db } from "../../../src/db/client";
+import { activeOnly } from "../../../src/db/filters";
 import { agents, therapies } from "../../../src/db/schema";
 import { readFormState } from "../../../src/lib/form-state";
 import { createAppointment } from "./actions";
@@ -17,11 +18,13 @@ export default async function NewAppointmentPage({
   const agentRows = db
     .select({ id: agents.id, name: agents.name })
     .from(agents)
+    .where(activeOnly(agents.deletedAt))
     .orderBy(agents.name)
     .all();
   const therapyRows = db
     .select({ id: therapies.id, name: therapies.name })
     .from(therapies)
+    .where(activeOnly(therapies.deletedAt))
     .orderBy(therapies.name)
     .all();
 

@@ -1,5 +1,7 @@
+import { isNotNull } from "drizzle-orm";
 import Link from "next/link";
 import { db } from "../../src/db/client";
+import { activeOnly } from "../../src/db/filters";
 import { ailments } from "../../src/db/schema";
 
 export const dynamic = "force-dynamic";
@@ -10,30 +12,64 @@ const SEVERITY_BADGE: Record<string, string> = {
   severe: "bg-red-50 text-red-800"
 };
 
-export default function AilmentsPage() {
-  const rows = db.select().from(ailments).orderBy(ailments.name).all();
+export type AilmentsPageProps = {
+  searchParams: Promise<{ deleted?: string | string[] }>;
+};
+
+export default async function AilmentsPage({
+  searchParams
+}: AilmentsPageProps) {
+  const sp = await searchParams;
+  const showingShelf = sp.deleted === "1";
+  const rows = db
+    .select()
+    .from(ailments)
+    .where(
+      showingShelf
+        ? isNotNull(ailments.deletedAt)
+        : activeOnly(ailments.deletedAt)
+    )
+    .orderBy(ailments.name)
+    .all();
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
       <p className="text-sm uppercase tracking-widest text-neutral-500">
-        Intake binder
+        {showingShelf ? "On the shelf" : "Intake binder"}
       </p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-brand-black sm:text-4xl">
-        Ailments
+        {showingShelf ? "The shelf — Ailments" : "Ailments"}
       </h1>
       <p className="mt-3 text-neutral-700">
-        Catalog of things agents come in with. In alphabetical order.
+        {showingShelf
+          ? "Retired entries. Reinstate any the clinic wants to catalog again."
+          : "Catalog of things agents come in with. In alphabetical order."}
+      </p>
+
+      <p className="mt-4 text-sm">
+        <Link
+          href={showingShelf ? "/ailments" : "/ailments?deleted=1"}
+          className="underline decoration-brand-orange underline-offset-4"
+        >
+          {showingShelf ? "Back to current" : "On the shelf"}
+        </Link>
       </p>
 
       {rows.length === 0 ? (
         <div className="mt-10 rounded-sm border border-neutral-200 bg-neutral-50 p-6 text-neutral-700">
-          The intake binder is empty.{" "}
-          <Link
-            href="/ailments/new"
-            className="underline decoration-brand-orange decoration-2 underline-offset-4"
-          >
-            Add the first one below.
-          </Link>
+          {showingShelf ? (
+            "Nothing retired. Everyone is in care."
+          ) : (
+            <>
+              The intake binder is empty.{" "}
+              <Link
+                href="/ailments/new"
+                className="underline decoration-brand-orange decoration-2 underline-offset-4"
+              >
+                Add the first one below.
+              </Link>
+            </>
+          )}
         </div>
       ) : (
         <ul className="mt-10 divide-y divide-neutral-200">

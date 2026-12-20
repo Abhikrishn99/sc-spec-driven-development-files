@@ -7,6 +7,7 @@ import {
   ailments,
   therapies
 } from "../../../src/db/schema";
+import { reinstateTherapy, retireTherapy } from "./retire-actions";
 
 export const dynamic = "force-dynamic";
 
@@ -25,12 +26,17 @@ export default async function TherapyDetailPage({
   if (!therapy) notFound();
 
   const forAilments = db
-    .select({ id: ailments.id, name: ailments.name })
+    .select({ id: ailments.id, name: ailments.name, deletedAt: ailments.deletedAt })
     .from(ailmentTherapies)
     .innerJoin(ailments, eq(ailments.id, ailmentTherapies.ailmentId))
     .where(eq(ailmentTherapies.therapyId, id))
     .orderBy(ailments.name)
-    .all();
+    .all()
+    .filter((a) => a.deletedAt === null);
+
+  const retired = therapy.deletedAt !== null;
+  const retireAction = retireTherapy.bind(null, id);
+  const reinstateAction = reinstateTherapy.bind(null, id);
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
@@ -43,6 +49,22 @@ export default async function TherapyDetailPage({
       <p className="mt-3 text-xs uppercase tracking-widest text-neutral-500">
         {therapy.durationMinutes} minutes
       </p>
+
+      {retired ? (
+        <p className="mt-4 inline-block rounded-sm border border-neutral-300 bg-neutral-50 px-3 py-1 text-xs uppercase tracking-widest text-neutral-600">
+          On the shelf.
+        </p>
+      ) : (
+        <p className="mt-4 text-sm">
+          <Link
+            href={`/therapies/${id}/edit`}
+            className="underline decoration-brand-orange underline-offset-4"
+          >
+            Edit this record
+          </Link>
+        </p>
+      )}
+
       <p className="mt-6 whitespace-pre-wrap text-neutral-800">
         {therapy.description}
       </p>
@@ -68,6 +90,35 @@ export default async function TherapyDetailPage({
               </li>
             ))}
           </ul>
+        )}
+      </section>
+
+      <section className="mt-12 border-t border-neutral-200 pt-6">
+        {retired ? (
+          <form action={reinstateAction}>
+            <button
+              type="submit"
+              className="rounded-sm border border-brand-orange px-4 py-2 text-sm font-medium text-brand-black hover:bg-brand-orange hover:text-white"
+            >
+              Reinstate
+            </button>
+            <p className="mt-2 text-xs text-neutral-500">
+              Puts the therapy back on the service menu.
+            </p>
+          </form>
+        ) : (
+          <form action={retireAction}>
+            <button
+              type="submit"
+              className="rounded-sm border border-brand-orange px-4 py-2 text-sm font-medium text-brand-black hover:bg-brand-orange hover:text-white"
+            >
+              Retire from the clinic
+            </button>
+            <p className="mt-2 text-xs text-neutral-500">
+              The therapy stops showing on new bookings. Existing appointments
+              still reference it on the record.
+            </p>
+          </form>
         )}
       </section>
 
