@@ -12,6 +12,7 @@ Not a feature; the smallest thing that proves the stack works. Spec and worked h
 - [x] Vitest + Playwright configured, each with one passing smoke test.
 - [x] `npm run dev` starts the clinic; `README` has the one command.
 - [x] Root layout refactored into Header / Main / Footer subcomponents, each in its own file, with a dedicated `layout.css`.
+- [x] Brand palette (orange + black) wired into Tailwind and CSS custom properties; applied as accents on the Phase 0 home page per `specs/tech-stack.md`.
 
 ## Phase 1 — Agents
 

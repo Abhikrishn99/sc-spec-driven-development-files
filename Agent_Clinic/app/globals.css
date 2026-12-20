@@ -1,3 +1,12 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Brand palette tokens. These are the SOLE declarations of the brand hex
+   values — every other stylesheet references them via var(). TSX uses the
+   Tailwind utilities (text-brand-*, border-brand-*) generated from the
+   matching tokens in tailwind.config.ts. See specs/tech-stack.md Brand. */
+:root {
+  --brand-orange: #f97316;
+  --brand-black: #0a0a0a;
+}

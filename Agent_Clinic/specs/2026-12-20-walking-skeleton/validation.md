@@ -44,6 +44,15 @@ User-facing copy on `/` must match the parody-clinic voice set in `requirements.
 - No generic "Hello world" or placeholder lorem ipsum anywhere on the page or in the README's "What you should see" section.
 - The applied-migrations panel is labeled plainly ("Applied migrations") — not cutesy, not jargon-heavy. The skeleton is allowed to be dry; it is not allowed to be bland.
 
+## Brand check
+
+Brand usage on `/` and in the frame must match `specs/tech-stack.md` and the Brand-palette In-Scope row of `requirements.md`:
+
+- Orange appears only on borders and dividers — the 2px header bottom-border, the 1px footer top-border, the Applied-migrations section `border-t`. Never as body-sized text on plain white.
+- The clinic-name `<h1>` uses `text-brand-black`; other typography uses neutral greys. The page reads as warm neutral with orange seams, not "orange-themed."
+- Raw hex (`#f97316`, `#0a0a0a`) appears only in `app/globals.css`'s `:root` block as CSS custom-property declarations. Grep the codebase: outside that block, those two hex strings do not occur.
+- Spot check at 360px, 768px, 1440px: orange borders remain visible as hairlines/thin rules, not slabs.
+
 ## Definition of done
 
 The branch `phase-0-walking-skeleton` can merge to `main` when **all** of these hold:

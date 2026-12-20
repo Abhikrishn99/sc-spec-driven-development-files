@@ -21,7 +21,7 @@ export default function HomePage() {
       <p className="text-sm uppercase tracking-widest text-neutral-500">
         You are at
       </p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-brand-black sm:text-4xl">
         {clinic?.name ?? "AgentClinic"}
       </h1>
       <p className="mt-3 text-lg text-neutral-700">
@@ -29,7 +29,7 @@ export default function HomePage() {
       </p>
       <p className="mt-6 text-neutral-600">The clinic is open.</p>
 
-      <section className="mt-12 border-t border-neutral-200 pt-6">
+      <section className="mt-12 border-t border-brand-orange pt-6">
         <h2 className="text-sm font-semibold uppercase tracking-widest text-neutral-500">
           Applied migrations
         </h2>

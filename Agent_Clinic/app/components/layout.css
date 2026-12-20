@@ -8,7 +8,7 @@
    project-wide rule, see specs/tech-stack.md. */
 
 .site-header {
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 2px solid var(--brand-orange);
   background: #fafafa;
   padding: 0.75rem 1rem;
 }
@@ -27,6 +27,7 @@
 .site-header__badge {
   font-weight: 600;
   letter-spacing: -0.01em;
+  color: var(--brand-black);
 }
 
 .site-header__nav-label {
@@ -41,7 +42,7 @@
 }
 
 .site-footer {
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--brand-orange);
   padding: 0.75rem 1rem;
   color: #737373;
 }

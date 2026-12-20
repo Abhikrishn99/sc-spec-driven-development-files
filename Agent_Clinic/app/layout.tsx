@@ -11,7 +11,11 @@ export const metadata: Metadata = {
   description: "Where agents go for relief from their humans."
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export type RootLayoutProps = {
+  children: ReactNode;
+};
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <body className="min-h-screen bg-white text-neutral-900 antialiased">

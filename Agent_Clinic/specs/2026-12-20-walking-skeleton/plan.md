@@ -61,3 +61,13 @@ Pulled out of group 4 after the first `/` page shipped: the single-page `<main>`
 7.6. Drop the `<main>` wrapper from `app/page.tsx` (now a `<div>`) so there is exactly one `<main>` per document.
 7.7. Re-run the group 5 smoke tests — the Playwright assertions for the clinic name and migration list must still pass without changes.
 7.8. Make the frame and the home page responsive per `specs/tech-stack.md`: mobile-first CSS in `layout.css` (reduce header/footer padding at `max-width: 640px`; wrap `.site-header__inner` gracefully), and Tailwind `flex-col sm:flex-row` on the applied-migrations list items so filenames stack above timestamps on phones. No horizontal scroll from 360px upward.
+
+## 8. Brand palette
+
+Added after a three-perspective deep review on `brand-and-props`: Phase 0 ships with the project's brand colors wired up end-to-end, applied as accents only, with contrast checked against WCAG AA.
+
+8.1. Register `brand.orange` (`#f97316`) and `brand.black` (`#0a0a0a`) in `tailwind.config.ts` under `theme.extend.colors.brand`.
+8.2. Expose the same values as CSS custom properties `--brand-orange` and `--brand-black` in `app/globals.css`'s `:root` block. Those two declarations are the only raw-hex occurrences in the whole app.
+8.3. `app/components/layout.css` references the tokens via `var(--brand-orange)` / `var(--brand-black)` — no raw hex. Header gets a 2px orange bottom border, footer gets a 1px orange top border, the badge takes brand-black.
+8.4. `app/page.tsx` uses `text-brand-black` on the clinic-name `<h1>` and `border-brand-orange` on the Applied-migrations section. Small labels (eyebrow + section label) stay in `text-neutral-500` because orange on white fails WCAG AA for `text-sm`.
+8.5. `validation.md` gains a Brand check inside the tone section; `requirements.md` gains a Brand-palette In-Scope row.

@@ -2,6 +2,9 @@
 
 ## 2026-12-20
 
+- Address deep-review findings on brand-and-props
+- Brand palette (orange + black) and extracted component prop types
+- Collapse roadmap phases 2-5 into a single Phase 2
 - Refresh CHANGELOG via the changelog skill before merge
 - Add changelog skill and seed CHANGELOG.md
 - Responsive design across specs and the home page
