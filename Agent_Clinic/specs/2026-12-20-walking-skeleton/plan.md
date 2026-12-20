@@ -51,9 +51,9 @@ Numbered task groups. Each group is independently implementable and leaves the r
 
 Pulled out of group 4 after the first `/` page shipped: the single-page `<main>` wrapper in `app/page.tsx` grew into a frame the next phase's routes will also need, so it moves up into the root layout as three small subcomponents sharing one stylesheet.
 
-7.1. Create `app/components/Header.tsx` — renders `<header>` with the clinic badge ("AgentClinic") and a muted "Reception desk" label on the right.
-7.2. Create `app/components/Main.tsx` — renders `<main>` and accepts `children`, so later pages render into the same slot without each one owning a `<main>`.
-7.3. Create `app/components/Footer.tsx` — renders `<footer>` with a short note pointing to `specs/` for what comes next.
+7.1. Create `app/components/Header.tsx` — **its own file**, one default-or-named export, renders `<header>` with the clinic badge ("AgentClinic") and a muted "Reception desk" label on the right.
+7.2. Create `app/components/Main.tsx` — **its own file**, renders `<main>` and accepts `children`, so later pages render into the same slot without each one owning a `<main>`.
+7.3. Create `app/components/Footer.tsx` — **its own file**, renders `<footer>` with a short note pointing to `specs/` for what comes next.
 7.4. Create `app/components/layout.css` — structural glue for the frame (thin top/bottom borders, 48rem centered column, min-height on main). Tailwind utilities keep handling in-page typography and spacing; this stylesheet owns the chrome.
 7.5. Update `app/layout.tsx` to import `layout.css` alongside `globals.css` and render `<Header />`, `<Main>{children}</Main>`, `<Footer />`.
 7.6. Drop the `<main>` wrapper from `app/page.tsx` (now a `<div>`) so there is exactly one `<main>` per document.

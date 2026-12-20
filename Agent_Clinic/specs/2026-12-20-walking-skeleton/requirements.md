@@ -15,6 +15,8 @@ This is **groundwork**, not a product feature. Its job is to make every later ph
 | Schema | `clinic_info` table (one seeded row: name, tagline, opened_at) and a `__migrations` tracking table maintained by the migration runner. |
 | Seed | Idempotent seed script that inserts the one `clinic_info` row if missing. Runs automatically on first `npm run dev`. |
 | Home page `/` | Minimal AgentClinic home page: renders the seeded `clinic_info` row (clinic name + tagline, in the parody-clinic voice) **and** a list of applied migrations read from `__migrations`. Server component, one query path, no client JS required. |
+| Root layout | A `<header> / <main> / <footer>` frame in `app/layout.tsx`. **Each of the three is its own file** — `app/components/Header.tsx`, `app/components/Main.tsx`, `app/components/Footer.tsx` — so later roadmap phases can reuse them without each route reinventing the chrome. Exactly one `<main>` per document; `app/page.tsx` renders its content into `<Main>{children}</Main>` and does not own a `<main>` tag of its own. |
+| Layout stylesheet | `app/components/layout.css` imported from `app/layout.tsx` alongside `globals.css`. Owns the frame (thin top/bottom borders, 48rem centered column, min-height on main); Tailwind utilities continue to handle in-page typography and spacing. |
 | Tests | Vitest configured with one passing unit smoke test; Playwright configured with one passing E2E smoke test that loads `/` and asserts the clinic name is visible. |
 | DX | `npm install && npm run dev` is the one path to a running clinic. README has that one command. |
 
@@ -36,6 +38,7 @@ This is **groundwork**, not a product feature. Its job is to make every later ph
 | Home-page voice | **Playful clinic copy from day 1** | Even the walking skeleton uses the parody-clinic voice (e.g. "Reception desk", "The clinic is open"), so tone is set before features arrive — no generic "Hello world" that would need rewriting. |
 | Offline-first | **No network calls on boot** | SQLite file is created locally; seed data is committed/generated locally. `npm run dev` works at a conference booth with no internet. |
 | Tailwind | **Default utilities only** | Wired up and working, but no custom theme, colors, or component library — keeps Phase 0 small and leaves theming to a later polish phase. |
+| Layout split | **Header, Main, Footer each in its own file** under `app/components/` | Three tiny files beat one layout.tsx that drifts into a kitchen sink; each file is one component, one export, so subsequent phases can touch Header (e.g. add nav) or Footer independently without reading everything. A dedicated `layout.css` holds the structural glue so component files stay about structure, not styling. |
 | Migrations | **`drizzle-kit` SQL files, tracked in `__migrations`** | Migration files live in `migrations/` and are applied by a tiny runner at app start (or by a `db:migrate` script); applied filenames recorded in a `__migrations` table so the home page can list them. |
 | One-command bootstrap | **`npm run dev` runs migrate + seed if needed, then starts Next.js** | No separate "did you run the migrations?" step. First-run friendliness over cleverness. |
 
