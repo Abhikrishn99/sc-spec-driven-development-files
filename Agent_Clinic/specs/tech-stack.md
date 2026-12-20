@@ -25,6 +25,7 @@ Persistence is **SQLite**, used as a single file on disk.
 ## Language & tooling
 
 - **TypeScript** in `strict` mode on both server and client code.
+- **Component prop shapes are exported named `type`s**, never anonymous inline object literals — e.g. `export type MainProps = { children: ReactNode }` and `function Main({ children }: MainProps)`. One component, one props type, one file.
 - **Node.js LTS** as the runtime.
 - **ESLint + Prettier** with the Next.js defaults.
 - **Vitest** is the testing framework for validation — all automated validation in every feature spec's `validation.md` runs through Vitest. Unit tests, pure-logic tests, and data-layer tests all go through it; adding a `vitest` dependency to a feature is not a decision, it is already in the stack. A `npm run validate` script in `package.json` is the one command that must stay green before any feature merges — it runs typecheck, lint, and `vitest run` in order.
@@ -40,8 +41,9 @@ Persistence is **SQLite**, used as a single file on disk.
 ### Brand
 
 - Palette: **orange** `#f97316` and **black** `#0a0a0a`. Those two plus the neutral white/greys Tailwind already provides are the whole set — no secondary colors, no theme switching in Phase 0.
-- Both colors live in `tailwind.config.ts` under `theme.extend.colors.brand` as `brand.orange` and `brand.black`, so code says `text-brand-orange` and `bg-brand-black`, never raw hex.
-- Use orange as an **accent**, not a surface — thin borders, small labels, interactive affordances. Black is for strong headings and dense type. Body copy stays in neutral greys so the page reads calm, not Halloween.
+- Both colors live in `tailwind.config.ts` under `theme.extend.colors.brand` as `brand.orange` and `brand.black`. TSX uses the Tailwind utilities that config generates — `text-brand-black`, `border-brand-orange`, `bg-brand-black` — never raw hex.
+- Plain CSS (`app/globals.css`, `app/components/layout.css`) references the same values through CSS custom properties `--brand-orange` and `--brand-black`, declared **once** in `globals.css`. That `:root` block is the sole place the hex literals appear — it is the token definition, not raw-hex use elsewhere.
+- Use orange as an **accent, not a surface or body text** — thin borders, dividers, strong affordances, labels on tinted backgrounds. Orange at `#f97316` fails WCAG AA contrast on plain white for small text, so body-sized text on a white page stays in neutral greys. Black is for strong headings and dense type.
 
 ## What we are **not** using (and why)
 

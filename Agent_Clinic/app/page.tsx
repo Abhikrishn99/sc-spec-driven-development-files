@@ -18,7 +18,7 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
-      <p className="text-sm uppercase tracking-widest text-brand-orange">
+      <p className="text-sm uppercase tracking-widest text-neutral-500">
         You are at
       </p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-brand-black sm:text-4xl">
@@ -30,7 +30,7 @@ export default function HomePage() {
       <p className="mt-6 text-neutral-600">The clinic is open.</p>
 
       <section className="mt-12 border-t border-brand-orange pt-6">
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-brand-orange">
+        <h2 className="text-sm font-semibold uppercase tracking-widest text-neutral-500">
           Applied migrations
         </h2>
         {applied.length === 0 ? (
