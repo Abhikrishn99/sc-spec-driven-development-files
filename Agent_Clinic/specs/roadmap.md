@@ -2,15 +2,16 @@
 
 High-level implementation order, in very small **vertical slices**. Each phase ships end-to-end — schema → data access → server route/action → UI in the dashboard — before the next phase starts. Every phase is independently demo-able at a booth.
 
-## Phase 0 — Walking skeleton (groundwork)
+## Phase 0 — Walking skeleton (groundwork) — **complete**
 
-Not a feature; the smallest thing that proves the stack works.
+Not a feature; the smallest thing that proves the stack works. Spec and worked history at `specs/2026-12-20-walking-skeleton/`.
 
-- Scaffold Next.js (App Router) + TypeScript strict + Tailwind.
-- Add SQLite with the typed data layer and a migrations folder.
-- Add one dashboard route (`/`) that reads a hardcoded row from SQLite and shows it.
-- Vitest + Playwright configured, each with one passing smoke test.
-- `npm run dev` starts the clinic; `README` has the one command.
+- [x] Scaffold Next.js (App Router) + TypeScript strict + Tailwind.
+- [x] Add SQLite with the typed data layer and a migrations folder.
+- [x] Add one dashboard route (`/`) that reads a hardcoded row from SQLite and shows it.
+- [x] Vitest + Playwright configured, each with one passing smoke test.
+- [x] `npm run dev` starts the clinic; `README` has the one command.
+- [x] Root layout refactored into Header / Main / Footer subcomponents, each in its own file, with a dedicated `layout.css`.
 
 ## Phase 1 — Agents
 
