@@ -17,11 +17,11 @@ export default function HomePage() {
     .all();
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16">
+    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
       <p className="text-sm uppercase tracking-widest text-neutral-500">
         You are at
       </p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight">
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
         {clinic?.name ?? "AgentClinic"}
       </h1>
       <p className="mt-3 text-lg text-neutral-700">
@@ -42,9 +42,9 @@ export default function HomePage() {
             {applied.map((row) => (
               <li
                 key={row.id}
-                className="flex items-baseline justify-between py-2"
+                className="flex flex-col items-start gap-0.5 py-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
               >
-                <span className="font-mono text-neutral-800">
+                <span className="break-all font-mono text-neutral-800">
                   {row.filename}
                 </span>
                 <span className="text-neutral-500">

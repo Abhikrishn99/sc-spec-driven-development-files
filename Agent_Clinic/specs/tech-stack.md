@@ -27,13 +27,15 @@ Persistence is **SQLite**, used as a single file on disk.
 - **TypeScript** in `strict` mode on both server and client code.
 - **Node.js LTS** as the runtime.
 - **ESLint + Prettier** with the Next.js defaults.
-- **Vitest** for unit tests, **Playwright** for one end-to-end booking-flow smoke test.
+- **Vitest** is the testing framework for validation — all automated validation in every feature spec's `validation.md` runs through Vitest. Unit tests, pure-logic tests, and data-layer tests all go through it; adding a `vitest` dependency to a feature is not a decision, it is already in the stack. A `npm run validate` script in `package.json` is the one command that must stay green before any feature merges — it runs typecheck, lint, and `vitest run` in order.
+- **Playwright** handles end-to-end browser smoke tests (one per feature, not a replacement for Vitest).
 
 ## UI
 
 - **React** via Next.js App Router server components; client components only where interactivity requires them.
 - **Tailwind CSS** for styling — fast to demo, minimal custom CSS to maintain.
 - A small, hand-rolled component set over any heavy design-system dependency, so the code stays readable as a teaching example.
+- **Responsive design is the default, not a layer.** Every page works from a 360px-wide phone up to a 1440px-wide booth laptop — one layout, Tailwind's responsive utilities (`sm:`, `md:`, `lg:`) and any custom CSS using `min-width` media queries, mobile-first. No horizontal scroll at any supported width; readable type scale and tap-sized controls on phones.
 
 ## What we are **not** using (and why)
 

@@ -8,7 +8,7 @@ AgentClinic is a playful parody clinic — a web app where **AI agents can get r
 
 - Give engineering (Mary) a reliable site on a popular TypeScript stack with a clean dashboard for agents and staff.
 - Give product (Susan) a home for the agent / ailment / therapy / appointment feature set.
-- Give marketing (Steve) a site that looks good and works well in a modern browser.
+- Give marketing (Steve) a site that looks good and works well in a modern browser — desktop, tablet, and phone. The clinic is responsive end-to-end; there is no separate mobile site.
 
 ## Target audience
 

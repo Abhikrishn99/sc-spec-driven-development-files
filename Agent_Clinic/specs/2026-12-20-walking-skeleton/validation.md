@@ -7,12 +7,11 @@ How we know the walking skeleton is done and the branch can merge. Three layers:
 Run from the `Agent_Clinic/` root on a clean clone (no `node_modules/`, no `data/`), network disconnected after `npm install`:
 
 1. `npm install` — completes without errors; lockfile unchanged.
-2. `npx tsc --noEmit` — exits 0. No `any`, no implicit `any`, strict mode on.
-3. `npm run lint` — exits 0 with Next.js default ruleset.
-4. `npm run db:migrate` — applies the generated migration; a row per migration file appears in `__migrations`. Running it a second time is a no-op (no duplicate rows, no error).
-5. `npm test` (Vitest) — one green test: the schema exports `clinic_info` and `__migrations` with the documented columns.
-6. `npm run e2e` (Playwright) — one green test: loads `/`, asserts the clinic name "AgentClinic" and at least one migration filename are visible.
-7. `npm run dev` — boots on `http://localhost:3000`; terminal shows migrations and seed ran; no unhandled errors on boot.
+2. `npm run validate` — the one gate for validation; must exit 0. Runs in order: `typecheck` (`tsc --noEmit` under strict mode), `lint` (Next.js default ruleset), `test` (Vitest). Any failure in any step stops the gate.
+3. The Vitest run inside step 2 must cover, at minimum: the schema exports (`clinic_info` and `__migrations` with the documented columns), the migrator's idempotency (first run applies pending migrations, second run no-ops), and the seed's idempotency (first run inserts one `clinic_info` row, second run inserts nothing).
+4. `npm run db:migrate` (standalone, outside the gate) — applies the generated migration; a row per migration file appears in `__migrations`. Running it a second time is a no-op (no duplicate rows, no error).
+5. `npm run e2e` (Playwright) — one green test: loads `/`, asserts the clinic name "AgentClinic" and at least one migration filename are visible.
+6. `npm run dev` — boots on `http://localhost:3000`; terminal shows migrations and seed ran; no unhandled errors on boot.
 
 Specific assertions required:
 - `/` renders with **zero** client-side JS bundles from app code (server component only). Verify via the Network tab or `.next/analyze` — only Next.js framework chunks, no `app/page` client bundle.
@@ -28,7 +27,7 @@ On a fresh clone, with no network after `npm install`:
 3. See an "Applied migrations" panel listing at least one migration filename with a timestamp.
 4. Stop the server, delete `data/agentclinic.db`, restart with `npm run dev`. The page looks the same — proves migrate + seed are idempotent and automatic.
 5. Open a second tab to `/does-not-exist`. See the default Next.js 404 — no crash, no stack trace leaked.
-6. Resize the browser from booth-laptop width down to a narrow pane. Layout stays readable (default Tailwind, centered column); no horizontal scroll at 1280px, 1024px, 768px.
+6. Resize the browser from booth-laptop width down to a phone-narrow pane (360px). Layout stays readable at **every** width — 1440px, 1280px, 1024px, 768px, 480px, 360px — with **no horizontal scroll** at any of them, header rows reflowing comfortably, and applied-migrations list items stacking (filename above timestamp) on phone widths.
 
 ### Edge cases to check by hand
 
@@ -49,7 +48,7 @@ User-facing copy on `/` must match the parody-clinic voice set in `requirements.
 
 The branch `phase-0-walking-skeleton` can merge to `main` when **all** of these hold:
 
-- [ ] All seven automated checks above pass on a fresh clone.
+- [ ] All six automated checks above pass on a fresh clone (step 2's `npm run validate` is the single gate; the other steps either feed it or are outside it).
 - [ ] The manual walkthrough's six steps and three edge cases behave as described.
 - [ ] The tone check passes on `/` and in `README.md`.
 - [ ] `specs/roadmap.md` Phase 0's bullets are each demonstrably true in the code (scaffold, SQLite + typed layer + migrations folder, `/` reading a row, Vitest + Playwright with one smoke test each, one-command `npm run dev`).

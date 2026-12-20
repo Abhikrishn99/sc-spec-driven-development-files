@@ -37,8 +37,10 @@ Numbered task groups. Each group is independently implementable and leaves the r
 
 5.1. Install and configure Vitest for the server-side TypeScript project; add `npm test` script.
 5.2. Write one Vitest smoke test: import the Drizzle schema, assert that `clinic_info` and `__migrations` are exported and have the expected column names.
-5.3. Install and configure Playwright with a single browser; add `npm run e2e` script and a basic `playwright.config.ts` that runs against `npm run dev` on a known port.
-5.4. Write one Playwright smoke test: start the app, load `/`, assert that the text "AgentClinic" and at least one migration filename are visible on the page.
+5.3. Add a Vitest suite for the migrator and seed: run both against an in-memory SQLite DB, assert first-run applies/inserts and second-run no-ops. Extract the core logic from `scripts/migrate.ts` and `scripts/seed.ts` into importable functions (e.g. `src/db/migrator.ts`, `src/db/seeder.ts`) so the Vitest suite can invoke them without a child process. The CLI scripts become one-liners that call the core function against the real DB.
+5.4. Add a `npm run validate` script that runs `typecheck && lint && test` in order — this is the single validation gate `validation.md` depends on.
+5.5. Install and configure Playwright with a single browser; add `npm run e2e` script and a basic `playwright.config.ts` that runs against `npm run dev` on a known port.
+5.6. Write one Playwright smoke test: start the app, load `/`, assert that the text "AgentClinic" and at least one migration filename are visible on the page.
 
 ## 6. Developer experience & docs
 
@@ -58,3 +60,4 @@ Pulled out of group 4 after the first `/` page shipped: the single-page `<main>`
 7.5. Update `app/layout.tsx` to import `layout.css` alongside `globals.css` and render `<Header />`, `<Main>{children}</Main>`, `<Footer />`.
 7.6. Drop the `<main>` wrapper from `app/page.tsx` (now a `<div>`) so there is exactly one `<main>` per document.
 7.7. Re-run the group 5 smoke tests — the Playwright assertions for the clinic name and migration list must still pass without changes.
+7.8. Make the frame and the home page responsive per `specs/tech-stack.md`: mobile-first CSS in `layout.css` (reduce header/footer padding at `max-width: 640px`; wrap `.site-header__inner` gracefully), and Tailwind `flex-col sm:flex-row` on the applied-migrations list items so filenames stack above timestamps on phones. No horizontal scroll from 360px upward.
