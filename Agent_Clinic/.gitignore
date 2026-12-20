@@ -8,6 +8,7 @@
 /out/
 /dist
 /out-tsc
+*.tsbuildinfo
 
 # local database — recreated by `npm run dev`
 /data
