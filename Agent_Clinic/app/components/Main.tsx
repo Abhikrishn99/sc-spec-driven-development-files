@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
 
-export function Main({ children }: { children: ReactNode }) {
+export type MainProps = {
+  children: ReactNode;
+};
+
+export function Main({ children }: MainProps) {
   return <main className="site-main">{children}</main>;
 }

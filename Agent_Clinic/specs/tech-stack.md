@@ -37,6 +37,12 @@ Persistence is **SQLite**, used as a single file on disk.
 - A small, hand-rolled component set over any heavy design-system dependency, so the code stays readable as a teaching example.
 - **Responsive design is the default, not a layer.** Every page works from a 360px-wide phone up to a 1440px-wide booth laptop — one layout, Tailwind's responsive utilities (`sm:`, `md:`, `lg:`) and any custom CSS using `min-width` media queries, mobile-first. No horizontal scroll at any supported width; readable type scale and tap-sized controls on phones.
 
+### Brand
+
+- Palette: **orange** `#f97316` and **black** `#0a0a0a`. Those two plus the neutral white/greys Tailwind already provides are the whole set — no secondary colors, no theme switching in Phase 0.
+- Both colors live in `tailwind.config.ts` under `theme.extend.colors.brand` as `brand.orange` and `brand.black`, so code says `text-brand-orange` and `bg-brand-black`, never raw hex.
+- Use orange as an **accent**, not a surface — thin borders, small labels, interactive affordances. Black is for strong headings and dense type. Body copy stays in neutral greys so the page reads calm, not Halloween.
+
 ## What we are **not** using (and why)
 
 - No separate API server (Fastify/Express). Next.js route handlers cover it.
