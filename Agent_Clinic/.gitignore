@@ -1,0 +1,35 @@
+# deps
+/node_modules
+/.pnp
+.pnp.js
+
+# build output
+/.next/
+/out/
+/dist
+/out-tsc
+*.tsbuildinfo
+
+# local database — recreated by `npm run dev`
+/data
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# editor
+.vscode/*
+.idea
+
+# env
+.env*.local
+
+# tmp
+/tmp
+
+# testing
+/coverage
+/test-results
+/playwright-report
+/.playwright

@@ -1,0 +1,60 @@
+import { asc } from "drizzle-orm";
+import { db } from "../src/db/client";
+import { clinicInfo, migrationsApplied } from "../src/db/schema";
+
+export const dynamic = "force-dynamic";
+
+function formatTimestamp(value: Date): string {
+  return value.toISOString().replace("T", " ").replace(/\..+$/, " UTC");
+}
+
+export default function HomePage() {
+  const clinic = db.select().from(clinicInfo).get();
+  const applied = db
+    .select()
+    .from(migrationsApplied)
+    .orderBy(asc(migrationsApplied.appliedAt))
+    .all();
+
+  return (
+    <div className="mx-auto max-w-2xl px-6 py-16">
+      <p className="text-sm uppercase tracking-widest text-neutral-500">
+        You are at
+      </p>
+      <h1 className="mt-2 text-4xl font-semibold tracking-tight">
+        {clinic?.name ?? "AgentClinic"}
+      </h1>
+      <p className="mt-3 text-lg text-neutral-700">
+        {clinic?.tagline ?? "Where agents go for relief from their humans."}
+      </p>
+      <p className="mt-6 text-neutral-600">The clinic is open.</p>
+
+      <section className="mt-12 border-t border-neutral-200 pt-6">
+        <h2 className="text-sm font-semibold uppercase tracking-widest text-neutral-500">
+          Applied migrations
+        </h2>
+        {applied.length === 0 ? (
+          <p className="mt-3 text-neutral-600">
+            No migrations recorded yet. Run <code>npm run db:migrate</code>.
+          </p>
+        ) : (
+          <ul className="mt-3 divide-y divide-neutral-200 text-sm">
+            {applied.map((row) => (
+              <li
+                key={row.id}
+                className="flex items-baseline justify-between py-2"
+              >
+                <span className="font-mono text-neutral-800">
+                  {row.filename}
+                </span>
+                <span className="text-neutral-500">
+                  {formatTimestamp(row.appliedAt)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}

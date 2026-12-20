@@ -1,0 +1,43 @@
+# Tech Stack
+
+AgentClinic is **server-side TypeScript, end to end**. One language, one deploy target, one `package.json`.
+
+## Recommended framework: Next.js (App Router)
+
+We use **Next.js with the App Router** as the single server-side TypeScript framework for both the API and the dashboard UI.
+
+Why Next.js:
+
+- **One project, one language.** Server routes, server components, and the React dashboard all live in the same TypeScript codebase — a good fit for Mary's "popular stack based on TypeScript" and for keeping demos simple.
+- **Server-first by default.** App Router server components let the clinic render agents, ailments, therapies, and appointments directly from the database without an extra API hop; mutations go through server actions / route handlers.
+- **Modern-browser ergonomics for free.** Fast navigations, streaming, and a sensible default dashboard shell — matches Steve's "attractive site that works well with a modern browser."
+- **Good demo footprint.** `next dev` is one command; the booth laptop sees changes instantly.
+
+## Data: SQLite
+
+Persistence is **SQLite**, used as a single file on disk.
+
+- One file = trivial to clone, reset, and demo offline at a conference booth.
+- The schema stays visible and diff-able in the repo via migrations.
+- Access goes through a thin, typed data layer (e.g. `better-sqlite3` with Drizzle or Kysely for typed queries) — not an ORM that hides SQL from students.
+- No separate database server in dev or in demo deployments; production (if any) can swap drivers behind the same data layer later.
+
+## Language & tooling
+
+- **TypeScript** in `strict` mode on both server and client code.
+- **Node.js LTS** as the runtime.
+- **ESLint + Prettier** with the Next.js defaults.
+- **Vitest** for unit tests, **Playwright** for one end-to-end booking-flow smoke test.
+
+## UI
+
+- **React** via Next.js App Router server components; client components only where interactivity requires them.
+- **Tailwind CSS** for styling — fast to demo, minimal custom CSS to maintain.
+- A small, hand-rolled component set over any heavy design-system dependency, so the code stays readable as a teaching example.
+
+## What we are **not** using (and why)
+
+- No separate API server (Fastify/Express). Next.js route handlers cover it.
+- No external database in dev. SQLite is the point.
+- No state-management library (Redux, Zustand, etc.) until a feature actually needs one.
+- No auth provider yet. Staff vs. agent is a stub we can harden later.
