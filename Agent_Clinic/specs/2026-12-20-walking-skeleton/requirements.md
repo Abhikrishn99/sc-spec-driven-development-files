@@ -1,0 +1,66 @@
+# Phase 0 — Walking Skeleton · Requirements
+
+The smallest end-to-end slice that proves AgentClinic's stack works: Next.js (App Router) + TypeScript strict + Tailwind + SQLite (via better-sqlite3 + Drizzle), with one dashboard route that reads real data from the database.
+
+This is **groundwork**, not a product feature. Its job is to make every later phase (Agents → Ailments → Therapies → Appointments) a matter of adding tables, routes, and tiles — never plumbing.
+
+## Scope
+
+### In scope
+
+| Area | What ships |
+|------|------------|
+| App shell | Next.js App Router project in repo root, TypeScript `strict`, Tailwind wired up with default utilities only (no custom theme yet). |
+| Database | Single SQLite file on disk, accessed through a thin typed layer built on `better-sqlite3` + Drizzle. Migrations live in a committed `migrations/` folder. |
+| Schema | `clinic_info` table (one seeded row: name, tagline, opened_at) and a `__migrations` tracking table maintained by the migration runner. |
+| Seed | Idempotent seed script that inserts the one `clinic_info` row if missing. Runs automatically on first `npm run dev`. |
+| Home page `/` | Minimal AgentClinic home page: renders the seeded `clinic_info` row (clinic name + tagline, in the parody-clinic voice) **and** a list of applied migrations read from `__migrations`. Server component, one query path, no client JS required. |
+| Tests | Vitest configured with one passing unit smoke test; Playwright configured with one passing E2E smoke test that loads `/` and asserts the clinic name is visible. |
+| DX | `npm install && npm run dev` is the one path to a running clinic. README has that one command. |
+
+### Out of scope (deferred to later phases)
+
+- Any domain entity beyond `clinic_info` — no agents, ailments, therapies, appointments yet.
+- Forms, server actions, mutations.
+- Auth, roles, multi-tenant.
+- Custom Tailwind theme, design system, component library.
+- Deployment story beyond `next dev` / `next start`.
+- Admin/CRUD UI for `clinic_info` — it is seed-only in Phase 0.
+
+## Decisions
+
+| Decision | Choice | Why |
+|----------|--------|-----|
+| Data layer | **better-sqlite3 + Drizzle** | Schema-first, typed queries, `drizzle-kit` emits SQL migrations that stay visible in the repo — matches `tech-stack.md`'s "typed data layer, not an ORM that hides SQL." Sets the pattern every later phase follows. |
+| What `/` shows | **Seed row + applied migrations list** | Proves two things in one page: seed inserts worked, and migrations ran. Costs one extra query. More demo-useful than a bare "Hello" row. |
+| Home-page voice | **Playful clinic copy from day 1** | Even the walking skeleton uses the parody-clinic voice (e.g. "Reception desk", "The clinic is open"), so tone is set before features arrive — no generic "Hello world" that would need rewriting. |
+| Offline-first | **No network calls on boot** | SQLite file is created locally; seed data is committed/generated locally. `npm run dev` works at a conference booth with no internet. |
+| Tailwind | **Default utilities only** | Wired up and working, but no custom theme, colors, or component library — keeps Phase 0 small and leaves theming to a later polish phase. |
+| Migrations | **`drizzle-kit` SQL files, tracked in `__migrations`** | Migration files live in `migrations/` and are applied by a tiny runner at app start (or by a `db:migrate` script); applied filenames recorded in a `__migrations` table so the home page can list them. |
+| One-command bootstrap | **`npm run dev` runs migrate + seed if needed, then starts Next.js** | No separate "did you run the migrations?" step. First-run friendliness over cleverness. |
+
+## Context
+
+### Tone
+
+- Parody-clinic voice throughout user-facing copy. Think "The clinic is open. 1 agent-hour since last incident." — warm, deadpan, no exclamation marks, no emoji.
+- Clinic name on the home page is the seeded value; current seed is `AgentClinic` with tagline `Where agents go for relief from their humans.` Copy on the page frames it ("You are at:", "The clinic is open:") rather than restating the name.
+
+### Stack pointers
+
+- Node.js LTS runtime; TypeScript `strict` on both server and client code.
+- ESLint + Prettier use Next.js defaults; no custom rulesets in Phase 0.
+- Everything server-rendered. Client components only if a later phase requires interactivity — Phase 0 has none.
+- No state-management library. No auth provider.
+- Testing: Vitest for unit, Playwright for one E2E. Both get a single smoke test in Phase 0; expanded per feature later.
+
+### Existing patterns to follow
+
+- The `specs/` directory is the source of truth: `mission.md`, `tech-stack.md`, `roadmap.md` already define the shape. Phase 0 must not contradict them.
+- Vertical-slice discipline from `roadmap.md`: schema → data access → server route → UI, all shipped together. The walking skeleton itself follows that slice at the smallest possible size.
+- Code that tracks the specs — if a spec file says "better-sqlite3 + Drizzle", the `package.json` dependencies and `drizzle.config.ts` must say the same.
+
+### Open questions (resolve during implementation, not blocking the spec)
+
+- Exact file path for the SQLite database: likely `./data/agentclinic.db`, gitignored, with `data/` created on first run.
+- Where the migration runner lives: standalone `scripts/migrate.ts` invoked by the `dev` script, versus a lazy run-on-import helper. Default: standalone script, so `db:migrate` is a nameable step.
