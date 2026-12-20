@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 
+- Add changelog skill and seed CHANGELOG.md
 - Responsive design across specs and the home page
 - Vitest as the validation framework; new data-layer suite
 - Mark Phase 0 complete on the roadmap
