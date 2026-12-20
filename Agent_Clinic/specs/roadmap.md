@@ -14,45 +14,45 @@ Not a feature; the smallest thing that proves the stack works. Spec and worked h
 - [x] Root layout refactored into Header / Main / Footer subcomponents, each in its own file, with a dedicated `layout.css`.
 - [x] Brand palette (orange + black) wired into Tailwind and CSS custom properties; applied as accents on the Phase 0 home page per `specs/tech-stack.md`.
 
-## Phase 1 — Agents
+## Phase 1 — Agents — **complete** (shipped with Phase 2)
 
-The clinic's "patients."
+The clinic's "patients." Shipped as part of the MVP spec at `specs/2026-12-20-mvp/` rather than its own branch — the booking flow needed agents first and splitting a merge between Phase 1 and Phase 2 would have left `main` in a state where the demo didn't connect end-to-end.
 
-- `agents` table + migration: id, name, model (e.g. "gpt-ish"), intake notes, created_at.
-- List page `/agents` — server-rendered table.
-- Detail page `/agents/[id]`.
-- "New agent" form (server action) with minimal validation.
-- Dashboard tile: agent count.
+- [x] `agents` table + migration: id, name, model (e.g. "gpt-ish"), intake notes, created_at.
+- [x] List page `/agents` — server-rendered table.
+- [x] Detail page `/agents/[id]`.
+- [x] "New agent" form (server action) with minimal validation (Zod).
+- [x] Dashboard tile: agent count.
 
-## Phase 2 — Ailments, Therapies, Appointments & demo pass
+## Phase 2 — Ailments, Therapies, Appointments & demo pass — **complete**
 
-The rest of the clinic, shipped as one phase so the booking flow comes together end-to-end before any polish starts. Folds in what were previously Phase 2 (Ailments), Phase 3 (Therapies), Phase 4 (Appointments) and Phase 5 (Dashboard polish & demo pass). Still delivered in **vertical slices** inside the phase — data → route → UI → dashboard tile per sub-area — but no merge to `main` until the whole slice (ailment → therapy → appointment → dashboard) demos end-to-end.
+The rest of the clinic, shipped as one phase so the booking flow comes together end-to-end before any polish starts. Spec and worked history at `specs/2026-12-20-mvp/`.
 
 ### Ailments
 
-- `ailments` table + migration: id, name, description, severity.
-- `/ailments` list + detail.
-- Admin-ish form to add an ailment.
-- Link from an agent's detail page: "report an ailment" → creates an `agent_ailments` row.
+- [x] `ailments` table + migration: id, name, description, severity.
+- [x] `/ailments` list + detail.
+- [x] Admin-ish form to add an ailment.
+- [x] Link from an agent's detail page: "report an ailment" → creates an `agent_ailments` row.
 
 ### Therapies
 
-- `therapies` table + migration: id, name, description, duration_minutes.
-- `/therapies` list + detail.
-- On an ailment's detail page, show "recommended therapies" (simple join table `ailment_therapies`).
+- [x] `therapies` table + migration: id, name, description, duration_minutes.
+- [x] `/therapies` list + detail.
+- [x] On an ailment's detail page, show "recommended therapies" (join table `ailment_therapies`).
 
 ### Appointments
 
-- `appointments` table + migration: id, agent_id, therapy_id, scheduled_at, status.
-- Booking form: pick an agent, pick a therapy, pick a time → server action creates the appointment.
-- `/appointments` list (today / upcoming / past tabs).
+- [x] `appointments` table + migration: id, agent_id, therapy_id, scheduled_at, status.
+- [x] Booking form: pick an agent, pick a therapy, pick a time → server action creates the appointment.
+- [x] `/appointments` list (today / upcoming / past tabs).
 
 ### Dashboard polish & demo pass
 
-- Dashboard home (`/`) pulls tiles from Phase 1 (agents) and from the ailments / therapies / appointments sub-areas above into one view for staff.
-- Empty states and seed data so a fresh clone looks alive.
-- One Playwright end-to-end test: create an agent → log an ailment → book an appointment → see it on the dashboard.
-- README screenshots and a 60-second demo script.
+- [x] Dashboard home (`/`) pulls tiles — agents, ailments, therapies, today, next appointment — into one view for staff.
+- [x] Empty states and seed data (3 agents, 5 ailments, 4 therapies, 2 appointments) so a fresh clone looks alive.
+- [x] Playwright happy-path: file an agent → book an appointment → see it on the calendar and the dashboard.
+- [x] README "What you should see" and `docs/demo-script.md` for the 4-minute walkthrough.
 
 ## Deliberately deferred (not in scope yet)
 

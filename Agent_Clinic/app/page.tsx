@@ -1,6 +1,7 @@
 import { asc } from "drizzle-orm";
 import { db } from "../src/db/client";
 import { clinicInfo, migrationsApplied } from "../src/db/schema";
+import { DashboardTiles } from "./components/tiles";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +18,7 @@ export default function HomePage() {
     .all();
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
       <p className="text-sm uppercase tracking-widest text-neutral-500">
         You are at
       </p>
@@ -29,7 +30,12 @@ export default function HomePage() {
       </p>
       <p className="mt-6 text-neutral-600">The clinic is open.</p>
 
-      <section className="mt-12 border-t border-brand-orange pt-6">
+      <section className="mt-10">
+        <h2 className="sr-only">Clinic at a glance</h2>
+        <DashboardTiles />
+      </section>
+
+      <section className="mt-12 border-t border-neutral-200 pt-6">
         <h2 className="text-sm font-semibold uppercase tracking-widest text-neutral-500">
           Applied migrations
         </h2>

@@ -2,6 +2,10 @@
 
 ## 2026-12-20
 
+- Tech-stack picks up the no-JS form pattern, Zod, append-only writes, and a severity-badge color carve-out
+- MVP — agents, ailments, therapies, appointments, dashboard tiles, Playwright happy-path, demo script
+- Feature spec for the MVP: scope, decisions, 10 task groups, 8-step walkthrough
+- Record brand-and-props branch work in CHANGELOG
 - Address deep-review findings on brand-and-props
 - Brand palette (orange + black) and extracted component prop types
 - Collapse roadmap phases 2-5 into a single Phase 2

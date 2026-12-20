@@ -30,11 +30,24 @@
   color: var(--brand-black);
 }
 
-.site-header__nav-label {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #737373;
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+.site-nav a {
+  color: #525252;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.125rem;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--brand-black);
+  border-bottom-color: var(--brand-orange);
 }
 
 .site-main {
