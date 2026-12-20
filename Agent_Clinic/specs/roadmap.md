@@ -23,37 +23,32 @@ The clinic's "patients."
 - "New agent" form (server action) with minimal validation.
 - Dashboard tile: agent count.
 
-## Phase 2 — Ailments
+## Phase 2 — Ailments, Therapies, Appointments & demo pass
 
-Catalog of (humorous) things agents come in with.
+The rest of the clinic, shipped as one phase so the booking flow comes together end-to-end before any polish starts. Folds in what were previously Phase 2 (Ailments), Phase 3 (Therapies), Phase 4 (Appointments) and Phase 5 (Dashboard polish & demo pass). Still delivered in **vertical slices** inside the phase — data → route → UI → dashboard tile per sub-area — but no merge to `main` until the whole slice (ailment → therapy → appointment → dashboard) demos end-to-end.
+
+### Ailments
 
 - `ailments` table + migration: id, name, description, severity.
 - `/ailments` list + detail.
 - Admin-ish form to add an ailment.
 - Link from an agent's detail page: "report an ailment" → creates an `agent_ailments` row.
 
-## Phase 3 — Therapies
-
-What the clinic offers.
+### Therapies
 
 - `therapies` table + migration: id, name, description, duration_minutes.
 - `/therapies` list + detail.
 - On an ailment's detail page, show "recommended therapies" (simple join table `ailment_therapies`).
 
-## Phase 4 — Appointments
-
-The booking flow — the end-to-end demo.
+### Appointments
 
 - `appointments` table + migration: id, agent_id, therapy_id, scheduled_at, status.
 - Booking form: pick an agent, pick a therapy, pick a time → server action creates the appointment.
 - `/appointments` list (today / upcoming / past tabs).
-- Dashboard tile: next appointment, appointments today.
 
-## Phase 5 — Dashboard polish & demo pass
+### Dashboard polish & demo pass
 
-Not new entities, just the pass that makes the site booth-ready.
-
-- Dashboard home (`/`) pulls tiles from phases 1–4 into one view for staff.
+- Dashboard home (`/`) pulls tiles from Phase 1 (agents) and from the ailments / therapies / appointments sub-areas above into one view for staff.
 - Empty states and seed data so a fresh clone looks alive.
 - One Playwright end-to-end test: create an agent → log an ailment → book an appointment → see it on the dashboard.
 - README screenshots and a 60-second demo script.

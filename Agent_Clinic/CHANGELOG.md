@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 
+- Refresh CHANGELOG via the changelog skill before merge
 - Add changelog skill and seed CHANGELOG.md
 - Responsive design across specs and the home page
 - Vitest as the validation framework; new data-layer suite
