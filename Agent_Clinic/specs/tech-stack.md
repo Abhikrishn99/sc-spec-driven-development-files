@@ -35,6 +35,7 @@ Persistence is **SQLite**, used as a single file on disk.
 - **React** via Next.js App Router server components; client components only where interactivity requires them.
 - **Tailwind CSS** for styling — fast to demo, minimal custom CSS to maintain.
 - A small, hand-rolled component set over any heavy design-system dependency, so the code stays readable as a teaching example.
+- **Responsive design is the default, not a layer.** Every page works from a 360px-wide phone up to a 1440px-wide booth laptop — one layout, Tailwind's responsive utilities (`sm:`, `md:`, `lg:`) and any custom CSS using `min-width` media queries, mobile-first. No horizontal scroll at any supported width; readable type scale and tap-sized controls on phones.
 
 ## What we are **not** using (and why)
 

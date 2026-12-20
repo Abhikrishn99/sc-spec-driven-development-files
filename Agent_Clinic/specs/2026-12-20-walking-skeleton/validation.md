@@ -27,7 +27,7 @@ On a fresh clone, with no network after `npm install`:
 3. See an "Applied migrations" panel listing at least one migration filename with a timestamp.
 4. Stop the server, delete `data/agentclinic.db`, restart with `npm run dev`. The page looks the same — proves migrate + seed are idempotent and automatic.
 5. Open a second tab to `/does-not-exist`. See the default Next.js 404 — no crash, no stack trace leaked.
-6. Resize the browser from booth-laptop width down to a narrow pane. Layout stays readable (default Tailwind, centered column); no horizontal scroll at 1280px, 1024px, 768px.
+6. Resize the browser from booth-laptop width down to a phone-narrow pane (360px). Layout stays readable at **every** width — 1440px, 1280px, 1024px, 768px, 480px, 360px — with **no horizontal scroll** at any of them, header rows reflowing comfortably, and applied-migrations list items stacking (filename above timestamp) on phone widths.
 
 ### Edge cases to check by hand
 

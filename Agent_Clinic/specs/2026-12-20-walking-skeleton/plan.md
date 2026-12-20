@@ -60,3 +60,4 @@ Pulled out of group 4 after the first `/` page shipped: the single-page `<main>`
 7.5. Update `app/layout.tsx` to import `layout.css` alongside `globals.css` and render `<Header />`, `<Main>{children}</Main>`, `<Footer />`.
 7.6. Drop the `<main>` wrapper from `app/page.tsx` (now a `<div>`) so there is exactly one `<main>` per document.
 7.7. Re-run the group 5 smoke tests — the Playwright assertions for the clinic name and migration list must still pass without changes.
+7.8. Make the frame and the home page responsive per `specs/tech-stack.md`: mobile-first CSS in `layout.css` (reduce header/footer padding at `max-width: 640px`; wrap `.site-header__inner` gracefully), and Tailwind `flex-col sm:flex-row` on the applied-migrations list items so filenames stack above timestamps on phones. No horizontal scroll from 360px upward.
