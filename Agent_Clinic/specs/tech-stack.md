@@ -30,6 +30,17 @@ Persistence is **SQLite**, used as a single file on disk.
 - **ESLint + Prettier** with the Next.js defaults.
 - **Vitest** is the testing framework for validation — all automated validation in every feature spec's `validation.md` runs through Vitest. Unit tests, pure-logic tests, and data-layer tests all go through it; adding a `vitest` dependency to a feature is not a decision, it is already in the stack. A `npm run validate` script in `package.json` is the one command that must stay green before any feature merges — it runs typecheck, lint, and `vitest run` in order.
 - **Playwright** handles end-to-end browser smoke tests (one per feature, not a replacement for Vitest).
+- **Zod** is the input-validation library for every server action and route handler that accepts form data. One Zod schema per feature, under `src/validation/<entity>.ts`, with `export type` for the inferred input shape. Error messages are written in the clinic's parody voice, not Zod defaults.
+
+## Server actions & forms
+
+- Server actions live in a sibling `actions.ts` next to each route, headed with `"use server";`. Pages import the action directly and pass it to `<form action={...}>`.
+- **Forms stay no-JS.** No `"use client"` on any form page. On validation failure, the action redirects back to the form with per-field errors and previously entered values encoded in search params (`err_<field>`, `val_<field>`); the form page reads them via `src/lib/form-state.ts` and re-renders the inputs. Submitting with JavaScript disabled works the same way.
+- **Writes are append-only** for every entity in scope. Editing and deleting are future-phase work; current forms create rows and the only "delete" we support is `rm -rf data/` to reset the whole clinic.
+
+## Severity & status palette carve-out
+
+Brand (orange + black) remains the whole brand surface. Three places need **functional color** for at-a-glance status: ailment severity badges (mild / concerning / severe) and appointment status chips. Those use Tailwind's neutral / amber / red utilities and are deliberately narrow — never applied to text runs, headings, or body copy, only to one-line badges adjacent to the orange accents.
 
 ## UI
 
