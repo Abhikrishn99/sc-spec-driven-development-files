@@ -7,6 +7,7 @@ import {
   ailments,
   therapies
 } from "../../../src/db/schema";
+import { reinstateAilment, retireAilment } from "./retire-actions";
 
 export const dynamic = "force-dynamic";
 
@@ -28,13 +29,19 @@ export default async function AilmentDetailPage({
     .select({
       id: therapies.id,
       name: therapies.name,
-      durationMinutes: therapies.durationMinutes
+      durationMinutes: therapies.durationMinutes,
+      deletedAt: therapies.deletedAt
     })
     .from(ailmentTherapies)
     .innerJoin(therapies, eq(therapies.id, ailmentTherapies.therapyId))
     .where(eq(ailmentTherapies.ailmentId, id))
     .orderBy(therapies.name)
-    .all();
+    .all()
+    .filter((t) => t.deletedAt === null);
+
+  const retired = ailment.deletedAt !== null;
+  const retireAction = retireAilment.bind(null, id);
+  const reinstateAction = reinstateAilment.bind(null, id);
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
@@ -47,6 +54,22 @@ export default async function AilmentDetailPage({
       <p className="mt-3 text-xs uppercase tracking-widest text-neutral-500">
         Severity · {ailment.severity}
       </p>
+
+      {retired ? (
+        <p className="mt-4 inline-block rounded-sm border border-neutral-300 bg-neutral-50 px-3 py-1 text-xs uppercase tracking-widest text-neutral-600">
+          On the shelf.
+        </p>
+      ) : (
+        <p className="mt-4 text-sm">
+          <Link
+            href={`/ailments/${id}/edit`}
+            className="underline decoration-brand-orange underline-offset-4"
+          >
+            Edit this record
+          </Link>
+        </p>
+      )}
+
       <p className="mt-6 whitespace-pre-wrap text-neutral-800">
         {ailment.description}
       </p>
@@ -78,6 +101,35 @@ export default async function AilmentDetailPage({
               </li>
             ))}
           </ul>
+        )}
+      </section>
+
+      <section className="mt-12 border-t border-neutral-200 pt-6">
+        {retired ? (
+          <form action={reinstateAction}>
+            <button
+              type="submit"
+              className="rounded-sm border border-brand-orange px-4 py-2 text-sm font-medium text-brand-black hover:bg-brand-orange hover:text-white"
+            >
+              Reinstate
+            </button>
+            <p className="mt-2 text-xs text-neutral-500">
+              Puts the ailment back in the intake binder.
+            </p>
+          </form>
+        ) : (
+          <form action={retireAction}>
+            <button
+              type="submit"
+              className="rounded-sm border border-brand-orange px-4 py-2 text-sm font-medium text-brand-black hover:bg-brand-orange hover:text-white"
+            >
+              Retire from the clinic
+            </button>
+            <p className="mt-2 text-xs text-neutral-500">
+              Agents who already reported this keep the entry on their chart.
+              New reports won&apos;t see it on the picker until reinstated.
+            </p>
+          </form>
         )}
       </section>
 

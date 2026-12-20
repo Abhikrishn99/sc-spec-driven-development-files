@@ -2,6 +2,7 @@ import { and, asc, count, eq, gte, lt } from "drizzle-orm";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { db } from "../../src/db/client";
+import { activeOnly } from "../../src/db/filters";
 import {
   agents,
   ailments,
@@ -34,7 +35,11 @@ function Tile({ href, eyebrow, value, caption }: TileProps) {
 }
 
 export function AgentCountTile() {
-  const [{ n }] = db.select({ n: count() }).from(agents).all();
+  const [{ n }] = db
+    .select({ n: count() })
+    .from(agents)
+    .where(activeOnly(agents.deletedAt))
+    .all();
   return (
     <Tile
       href="/agents"
@@ -52,7 +57,11 @@ export function AgentCountTile() {
 }
 
 export function AilmentCountTile() {
-  const [{ n }] = db.select({ n: count() }).from(ailments).all();
+  const [{ n }] = db
+    .select({ n: count() })
+    .from(ailments)
+    .where(activeOnly(ailments.deletedAt))
+    .all();
   return (
     <Tile
       href="/ailments"
@@ -66,7 +75,11 @@ export function AilmentCountTile() {
 }
 
 export function TherapyCountTile() {
-  const [{ n }] = db.select({ n: count() }).from(therapies).all();
+  const [{ n }] = db
+    .select({ n: count() })
+    .from(therapies)
+    .where(activeOnly(therapies.deletedAt))
+    .all();
   return (
     <Tile
       href="/therapies"

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { db } from "../../../src/db/client";
+import { activeOnly } from "../../../src/db/filters";
 import { ailments } from "../../../src/db/schema";
 import { readFormState } from "../../../src/lib/form-state";
 import { createTherapy } from "./actions";
@@ -17,6 +18,7 @@ export default async function NewTherapyPage({
   const allAilments = db
     .select({ id: ailments.id, name: ailments.name })
     .from(ailments)
+    .where(activeOnly(ailments.deletedAt))
     .orderBy(ailments.name)
     .all();
 

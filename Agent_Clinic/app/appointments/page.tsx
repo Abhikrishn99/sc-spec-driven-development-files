@@ -123,7 +123,12 @@ export default async function AppointmentsPage({
             >
               <div>
                 <p className="text-sm text-neutral-500">
-                  {formatWhen(row.scheduledAt)} · {row.therapyDuration} min
+                  <Link
+                    href={`/appointments/${row.id}`}
+                    className="underline decoration-neutral-300 underline-offset-4 hover:decoration-brand-orange"
+                  >
+                    {formatWhen(row.scheduledAt)} · {row.therapyDuration} min
+                  </Link>
                 </p>
                 <p className="text-base text-brand-black">
                   <Link

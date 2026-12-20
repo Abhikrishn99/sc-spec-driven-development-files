@@ -18,7 +18,8 @@ export const agents = sqliteTable("agents", {
   name: text("name").notNull(),
   model: text("model").notNull(),
   intakeNotes: text("intake_notes"),
-  createdAt: integer("created_at", { mode: "timestamp" }).notNull()
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+  deletedAt: integer("deleted_at", { mode: "timestamp" })
 });
 
 export const ailments = sqliteTable("ailments", {
@@ -27,7 +28,8 @@ export const ailments = sqliteTable("ailments", {
   description: text("description").notNull(),
   severity: text("severity", {
     enum: ["mild", "concerning", "severe"]
-  }).notNull()
+  }).notNull(),
+  deletedAt: integer("deleted_at", { mode: "timestamp" })
 });
 
 export const agentAilments = sqliteTable(
@@ -50,7 +52,8 @@ export const therapies = sqliteTable("therapies", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
   description: text("description").notNull(),
-  durationMinutes: integer("duration_minutes").notNull()
+  durationMinutes: integer("duration_minutes").notNull(),
+  deletedAt: integer("deleted_at", { mode: "timestamp" })
 });
 
 export const ailmentTherapies = sqliteTable(

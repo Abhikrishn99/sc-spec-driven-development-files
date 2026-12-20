@@ -54,19 +54,19 @@ The rest of the clinic, shipped as one phase so the booking flow comes together 
 - [x] Playwright happy-path: file an agent → book an appointment → see it on the calendar and the dashboard.
 - [x] README "What you should see" and `docs/demo-script.md` for the 4-minute walkthrough.
 
-## Phase 3 — Editing & deleting
+## Phase 3 — Editing & deleting — **complete**
 
 The MVP is append-only on purpose; this phase is the first that lets a staffer fix a typo or retire a record. Spec at `specs/2026-12-20-editing-and-deleting/`.
 
-- [ ] Soft-delete columns (`deleted_at`) on agents, ailments, therapies; migration `0005_soft_delete.sql`.
-- [ ] Every list, select, and tile filters on live rows by default.
-- [ ] Edit routes `/<entity>/[id]/edit` for agents, ailments, therapies — reuse the create Zod schemas.
-- [ ] Retire / Reinstate actions on detail pages, with parody-voice confirmations.
-- [ ] `?deleted=1` "shelf" view on each list page.
-- [ ] `/appointments/[id]` detail page with **Mark completed** and **Mark cancelled** actions (terminal states are terminal).
-- [ ] Vitest: soft-delete filter behavior; Playwright: edit → retire → reinstate round-trip.
-- [ ] Destructive-action audit recorded in the spec: no cascades reach parent tables; join rows survive retire.
-- [ ] README + demo script updated for the new flow.
+- [x] Soft-delete columns (`deleted_at`) on agents, ailments, therapies; migration `0005_soft_delete.sql`.
+- [x] Every list, select, and tile filters on live rows by default.
+- [x] Edit routes `/<entity>/[id]/edit` for agents, ailments, therapies — reuse the create Zod schemas.
+- [x] Retire / Reinstate actions on detail pages, with parody-voice confirmations.
+- [x] `?deleted=1` "shelf" view on each list page.
+- [x] `/appointments/[id]` detail page with **Mark completed** and **Mark cancelled** actions (terminal states are terminal).
+- [x] Vitest: soft-delete filter behavior; Playwright: edit → retire → reinstate round-trip.
+- [x] Destructive-action audit recorded in the spec: no cascades reach parent tables; join rows survive retire.
+- [x] README + demo script updated for the new flow.
 
 ## Deliberately deferred (not in scope yet)
 

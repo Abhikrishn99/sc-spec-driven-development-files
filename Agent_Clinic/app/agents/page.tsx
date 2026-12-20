@@ -1,28 +1,65 @@
-import { desc } from "drizzle-orm";
+import { desc, isNotNull } from "drizzle-orm";
 import Link from "next/link";
 import { db } from "../../src/db/client";
+import { activeOnly } from "../../src/db/filters";
 import { agents } from "../../src/db/schema";
 
 export const dynamic = "force-dynamic";
 
-export default function AgentsPage() {
-  const rows = db.select().from(agents).orderBy(desc(agents.createdAt)).all();
+export type AgentsPageProps = {
+  searchParams: Promise<{ deleted?: string | string[] }>;
+};
+
+export default async function AgentsPage({ searchParams }: AgentsPageProps) {
+  const sp = await searchParams;
+  const showingShelf = sp.deleted === "1";
+  const rows = db
+    .select()
+    .from(agents)
+    .where(
+      showingShelf ? isNotNull(agents.deletedAt) : activeOnly(agents.deletedAt)
+    )
+    .orderBy(desc(agents.createdAt))
+    .all();
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
       <p className="text-sm uppercase tracking-widest text-neutral-500">
-        Patients on file
+        {showingShelf ? "On the shelf" : "Patients on file"}
       </p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-brand-black sm:text-4xl">
-        Agents
+        {showingShelf ? "The shelf — Agents" : "Agents"}
       </h1>
       <p className="mt-3 text-neutral-700">
-        The clinic&apos;s current caseload, newest intake first.
+        {showingShelf
+          ? "Retired patients. Reinstate any who need to come back."
+          : "The clinic\u2019s current caseload, newest intake first."}
+      </p>
+
+      <p className="mt-4 text-sm">
+        <Link
+          href={showingShelf ? "/agents" : "/agents?deleted=1"}
+          className="underline decoration-brand-orange underline-offset-4"
+        >
+          {showingShelf ? "Back to current" : "On the shelf"}
+        </Link>
       </p>
 
       {rows.length === 0 ? (
         <div className="mt-10 rounded-sm border border-neutral-200 bg-neutral-50 p-6 text-neutral-700">
-          The waiting room is empty. <Link href="/agents/new" className="underline decoration-brand-orange decoration-2 underline-offset-4">File the first agent.</Link>
+          {showingShelf ? (
+            "Nothing retired. Everyone is in care."
+          ) : (
+            <>
+              The waiting room is empty.{" "}
+              <Link
+                href="/agents/new"
+                className="underline decoration-brand-orange decoration-2 underline-offset-4"
+              >
+                File the first agent.
+              </Link>
+            </>
+          )}
         </div>
       ) : (
         <div className="mt-10 overflow-x-auto">
